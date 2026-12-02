@@ -22,16 +22,17 @@
 
 ## 📊 GitHub Stats
 <p align="center">
-<img 
-  width="390"
-  src="https://www.githubstats.tech/api/card?    username=JudeCodeHub&theme=matrix&size=small&show_name=1&show_grade=1&show_stars=1&show_commits=1&show_prs=1&show_issues=0&show_contributed=1&show_year=1&show_top_repo=0&show_profile=0&show_top_percent=0&contrib_stars=1"/>
-  &nbsp;&nbsp;
+  <img 
+    width="390"
+    src="https://www.githubstats.tech/api/card?username=JudeCodeHub&theme=matrix&size=small&show_name=1&show_grade=1&show_stars=1&show_commits=1&show_prs=1&show_issues=0&show_contributed=1&show_year=1&show_top_repo=0&show_profile=0&show_top_percent=0&contrib_stars=1"
+    alt="GitHub Stats"
+  />
   <img 
     width="390" 
     src="https://streak-stats.demolab.com/?user=JudeCodeHub&theme=github_dark&hide_border=true&border_radius=10&background=0d1117&stroke=39d353&ring=58a6ff&fire=58a6ff&currStreakLabel=58a6ff" 
     alt="GitHub Streak" 
   />
-</p> <br>
+</p><br>
 
 
 
