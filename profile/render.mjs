@@ -107,60 +107,74 @@ async function main() {
 }
 
 // Light-mode only: a plain <img>, no <picture>/<source> dark-mode switching.
-// align="left" floats the image out of the normal inline flow, so it carries
-// no line-height/descender gap underneath it — GitHub strips style="" from
-// our HTML entirely, so this (plain, pre-CSS era) attribute is what survives.
 function imgRaw(name, alt, widthPercent) {
-  return `<img align="left" src="profile/cards/${name}-light.svg" alt="${alt}" width="${widthPercent}%">`;
+  return `<img src="profile/cards/${name}-light.svg" alt="${alt}" width="${widthPercent}%">`;
 }
 
 // A bare <img> gets auto-wrapped by GitHub in its own special "view raw
-// file" link, and that auto-generated link renders as a forced block,
-// breaking side-by-side floats — an author-provided anchor to the same
-// target avoids that. Only for images that aren't already inside our own
-// <a> (project/link cards supply their own and use imgRaw directly).
+// file" link. Only for images that aren't already inside our own <a>
+// (project/link cards supply their own and use imgRaw directly).
 function img(name, alt, widthPercent) {
   const src = `profile/cards/${name}-light.svg`;
   return `<a href="${src}">${imgRaw(name, alt, widthPercent)}</a>`;
 }
 
-// Every section's floated image(s) are followed by <br clear="all">, which
-// forces the next row to start below them with zero gap. No style attribute
-// is used anywhere here because GitHub's README sanitizer strips it.
-function row(contentHtml) {
-  return `${contentHtml}<br clear="all">`;
+// A single full-width image: one HTML table row, one cell. Tables lay out
+// deterministically (no rounding/wrap failure mode like floats have), and
+// cellspacing/cellpadding/border are plain attributes GitHub's sanitizer
+// does not strip (unlike style="").
+function fullRow(cellHtml) {
+  return `<tr><td>${cellHtml}</td></tr>`;
+}
+
+// N cells side by side in one table row, each exactly 100/n % wide.
+function splitRow(cellsHtml) {
+  const pct = round2(100 / cellsHtml.length);
+  return `<tr>${cellsHtml.map((c) => `<td width="${pct}%">${c}</td>`).join('')}</tr>`;
+}
+
+function round2(n) {
+  return Math.round(n * 100) / 100;
 }
 
 async function writeReadme(config) {
   const header = img('header', `${config.name} — ${config.role}, ${config.location}`, 100);
   const about = img('about', `${config.name} — recent activity`, 100);
   const stack = img('stack', `${config.name} — tech stack`, 100);
-  const stats = img('stats', `${config.name} — GitHub stats`, 50);
-  const languages = img('languages', `${config.name} — top languages`, 50);
+  const stats = img('stats', `${config.name} — GitHub stats`, 100);
+  const languages = img('languages', `${config.name} — top languages`, 100);
   const streak = img('streak', `${config.name} — contribution streak`, 100);
   const projectsHeading = img('projects-heading', 'Projects', 100);
 
   const projectCards = config.projects.map((p, i) =>
-    `<a href="${p.repo}" target="_blank" rel="noopener noreferrer">${imgRaw(`project-${i}`, `${p.name} — ${p.description}`, 50)}</a>`).join('');
+    `<a href="${p.repo}" target="_blank" rel="noopener noreferrer">${imgRaw(`project-${i}`, `${p.name} — ${p.description}`, 100)}</a>`);
 
   const linkCards = config.links.map((l, i) =>
-    `<a href="${l.url}" target="_blank" rel="noopener noreferrer">${imgRaw(`link-${i}`, l.label, 25)}</a>`).join('');
+    `<a href="${l.url}" target="_blank" rel="noopener noreferrer">${imgRaw(`link-${i}`, l.label, 100)}</a>`);
 
   const footer = img('footer', 'git push origin main', 100);
 
-  // left-aligned, not centered: every row's leftover width (if any) trails on
-  // the right, so every row starts flush at the exact same left edge.
-  const readme = `<div align="left">` +
-    row(header) +
-    row(about) +
-    row(stack) +
-    row(stats + languages) +
-    row(streak) +
-    row(projectsHeading) +
-    row(projectCards) +
-    row(linkCards) +
-    row(footer) +
-    `</div>\n`;
+  const projectRows = [];
+  for (let i = 0; i < projectCards.length; i += 2) {
+    projectRows.push(splitRow(projectCards.slice(i, i + 2)));
+  }
+
+  // The whole page is one <table> (no cellspacing/cellpadding/border), so
+  // every row sits flush against the next with zero gap, and the few rows
+  // that need side-by-side cells get it for free from the table grid.
+  const rows = [
+    fullRow(header),
+    fullRow(about),
+    fullRow(stack),
+    splitRow([stats, languages]),
+    fullRow(streak),
+    fullRow(projectsHeading),
+    ...projectRows,
+    splitRow(linkCards),
+    fullRow(footer),
+  ].join('');
+
+  const readme = `<table width="100%" border="0" cellspacing="0" cellpadding="0"><tbody>${rows}</tbody></table>\n`;
 
   await writeFile(path.join(ROOT, 'README.md'), readme, 'utf8');
 }
