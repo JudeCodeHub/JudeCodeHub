@@ -110,8 +110,18 @@ async function main() {
 // align="left" floats the image out of the normal inline flow, so it carries
 // no line-height/descender gap underneath it — GitHub strips style="" from
 // our HTML entirely, so this (plain, pre-CSS era) attribute is what survives.
-function img(name, alt, widthPercent) {
+function imgRaw(name, alt, widthPercent) {
   return `<img align="left" src="profile/cards/${name}-light.svg" alt="${alt}" width="${widthPercent}%">`;
+}
+
+// A bare <img> gets auto-wrapped by GitHub in its own special "view raw
+// file" link, and that auto-generated link renders as a forced block,
+// breaking side-by-side floats — an author-provided anchor to the same
+// target avoids that. Only for images that aren't already inside our own
+// <a> (project/link cards supply their own and use imgRaw directly).
+function img(name, alt, widthPercent) {
+  const src = `profile/cards/${name}-light.svg`;
+  return `<a href="${src}">${imgRaw(name, alt, widthPercent)}</a>`;
 }
 
 // Every section's floated image(s) are followed by <br clear="all">, which
@@ -131,10 +141,10 @@ async function writeReadme(config) {
   const projectsHeading = img('projects-heading', 'Projects', 100);
 
   const projectCards = config.projects.map((p, i) =>
-    `<a href="${p.repo}" target="_blank" rel="noopener noreferrer">${img(`project-${i}`, `${p.name} — ${p.description}`, 50)}</a>`).join('');
+    `<a href="${p.repo}" target="_blank" rel="noopener noreferrer">${imgRaw(`project-${i}`, `${p.name} — ${p.description}`, 50)}</a>`).join('');
 
   const linkCards = config.links.map((l, i) =>
-    `<a href="${l.url}" target="_blank" rel="noopener noreferrer">${img(`link-${i}`, l.label, 25)}</a>`).join('');
+    `<a href="${l.url}" target="_blank" rel="noopener noreferrer">${imgRaw(`link-${i}`, l.label, 25)}</a>`).join('');
 
   const footer = img('footer', 'git push origin main', 100);
 
