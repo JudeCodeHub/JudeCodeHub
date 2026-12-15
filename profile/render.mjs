@@ -119,18 +119,25 @@ function img(name, alt, widthPercent) {
   return `<a href="${src}">${imgRaw(name, alt, widthPercent)}</a>`;
 }
 
-// A single full-width image: one HTML table row, one cell. Tables lay out
-// deterministically (no rounding/wrap failure mode like floats have), and
-// cellspacing/cellpadding/border are plain attributes GitHub's sanitizer
-// does not strip (unlike style="").
+// The table's column grid: 4, the most columns any single row needs (the
+// link buttons row). Every other row spans that many columns via colspan
+// so no row ever leaves a column empty/blank next to it.
+const TOTAL_COLS = 4;
+
+// A single full-width image: one HTML table row, one cell spanning every
+// column. Tables lay out deterministically (no rounding/wrap failure mode
+// like floats have), and colspan/cellspacing/cellpadding/border are plain
+// attributes GitHub's sanitizer does not strip (unlike style="").
 function fullRow(cellHtml) {
-  return `<tr><td>${cellHtml}</td></tr>`;
+  return `<tr><td colspan="${TOTAL_COLS}" width="100%">${cellHtml}</td></tr>`;
 }
 
-// N cells side by side in one table row, each exactly 100/n % wide.
+// N cells side by side in one table row, each spanning an equal share of
+// the column grid (and so an equal, exact width).
 function splitRow(cellsHtml) {
+  const span = TOTAL_COLS / cellsHtml.length;
   const pct = round2(100 / cellsHtml.length);
-  return `<tr>${cellsHtml.map((c) => `<td width="${pct}%">${c}</td>`).join('')}</tr>`;
+  return `<tr>${cellsHtml.map((c) => `<td colspan="${span}" width="${pct}%">${c}</td>`).join('')}</tr>`;
 }
 
 function round2(n) {
