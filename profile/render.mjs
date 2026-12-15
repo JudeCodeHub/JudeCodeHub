@@ -136,27 +136,25 @@ function row(contentHtml) {
   return `${contentHtml}<br clear="all">`;
 }
 
-// Conservative assumed content width for GitHub's rendered README column —
-// deliberately under the real ~820-830px so the per-column totals below
-// always have slack and never round up past the container's edge.
-const PAGE_W = 800;
-
 async function writeReadme(config) {
   const header = img('header', `${config.name} — ${config.role}, ${config.location}`, '100%');
   const about = img('about', `${config.name} — recent activity`, '100%');
   const stack = img('stack', `${config.name} — tech stack`, '100%');
-  const halfW = Math.floor(PAGE_W / 2) - 10;
-  const stats = img('stats', `${config.name} — GitHub stats`, halfW);
-  const languages = img('languages', `${config.name} — top languages`, halfW);
+  // Percentage, not a fixed pixel count: this scales with however wide the
+  // real container actually is (fixed px could never fill a wider one).
+  // 49%/24% rather than an even 50%/25%: a deliberate safety margin so a
+  // sub-pixel rounding difference can never push the floats' combined width
+  // just over 100% — which is what was silently wrapping them before.
+  const stats = img('stats', `${config.name} — GitHub stats`, '49%');
+  const languages = img('languages', `${config.name} — top languages`, '49%');
   const streak = img('streak', `${config.name} — contribution streak`, '100%');
   const projectsHeading = img('projects-heading', 'Projects', '100%');
 
   const projectCards = config.projects.map((p, i) =>
-    `<a href="${p.repo}" target="_blank" rel="noopener noreferrer">${imgRaw(`project-${i}`, `${p.name} — ${p.description}`, halfW)}</a>`);
+    `<a href="${p.repo}" target="_blank" rel="noopener noreferrer">${imgRaw(`project-${i}`, `${p.name} — ${p.description}`, '49%')}</a>`);
 
-  const quarterW = Math.floor(PAGE_W / 4) - 10;
   const linkCards = config.links.map((l, i) =>
-    `<a href="${l.url}" target="_blank" rel="noopener noreferrer">${imgRaw(`link-${i}`, l.label, quarterW)}</a>`);
+    `<a href="${l.url}" target="_blank" rel="noopener noreferrer">${imgRaw(`link-${i}`, l.label, '24%')}</a>`);
 
   const footer = img('footer', 'git push origin main', '100%');
 
