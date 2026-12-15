@@ -107,16 +107,18 @@ async function main() {
 }
 
 // Light-mode only: a plain <img>, no <picture>/<source> dark-mode switching.
+// align="left" floats the image out of the normal inline flow, so it carries
+// no line-height/descender gap underneath it — GitHub strips style="" from
+// our HTML entirely, so this (plain, pre-CSS era) attribute is what survives.
 function img(name, alt, widthPercent) {
-  return `<img src="profile/cards/${name}-light.svg" alt="${alt}" width="${widthPercent}%">`;
+  return `<img align="left" src="profile/cards/${name}-light.svg" alt="${alt}" width="${widthPercent}%">`;
 }
 
-// Every section is the same zero-margin wrapper (cards sit flush against
-// each other, no gap), and the whole body is one uninterrupted HTML block
-// (no blank lines) so GitHub never drops back into markdown parsing
-// mid-layout and leaves stray gaps/characters between rows.
-function row(contentHtml, marginBottom = 0) {
-  return `<div style="margin:0 0 ${marginBottom}px;padding:0;line-height:0">${contentHtml}</div>`;
+// Every section's floated image(s) are followed by <br clear="all">, which
+// forces the next row to start below them with zero gap. No style attribute
+// is used anywhere here because GitHub's README sanitizer strips it.
+function row(contentHtml) {
+  return `${contentHtml}<br clear="all">`;
 }
 
 async function writeReadme(config) {
