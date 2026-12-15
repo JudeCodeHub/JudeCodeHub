@@ -107,72 +107,80 @@ async function main() {
 }
 
 // Light-mode only: a plain <img>, no <picture>/<source> dark-mode switching.
-// width can be "100%" (single full-width row, safe as a percentage since
-// there's no sibling to share the line with) or a fixed pixel number
-// (paired/grid rows — percentages there risk a sub-pixel rounding overflow
-// that pushes the float to a new line; a fixed px total safely under the
-// container width never can).
-function imgRaw(name, alt, width) {
-  return `<img align="left" src="profile/cards/${name}-light.svg" alt="${alt}" width="${width}">`;
+// align="left" is for a lone full-width image: a float carries no
+// line-height/descender gap below it, which is what keeps full-width rows
+// flush against each other with zero vertical gap. align="top" is for
+// images sharing a row with a sibling: pairing with floats breaks on
+// GitHub's real renderer (tried three different ways), so paired images
+// stay plain/non-floated inline — the exact pattern virtually every
+// popular GitHub stats README uses for side-by-side images — but plain
+// inline images normally carry a small line-height "descender gap" below
+// them. align="top" is a legacy (but still honored) HTML4 attribute that
+// maps to CSS vertical-align, not float; it doesn't affect horizontal
+// pairing at all, but it does close that descender gap, same trick as the
+// classic "mystery gap under an inline image" CSS fix.
+function imgRaw(name, alt, width, align = null) {
+  const alignAttr = align ? ` align="${align}"` : '';
+  return `<img${alignAttr} src="profile/cards/${name}-light.svg" alt="${alt}" width="${width}">`;
 }
 
 // A bare <img> gets auto-wrapped by GitHub in its own special "view raw
-// file" link, and that auto-generated link renders as a forced block,
-// breaking side-by-side floats — an author-provided anchor to the same
-// target avoids that. Only for images that aren't already inside our own
-// <a> (project/link cards supply their own and use imgRaw directly).
-function img(name, alt, width) {
+// file" link. Only for images that aren't already inside our own <a>
+// (project/link cards supply their own and use imgRaw directly).
+function img(name, alt, width, align = null) {
   const src = `profile/cards/${name}-light.svg`;
-  return `<a href="${src}">${imgRaw(name, alt, width)}</a>`;
+  return `<a href="${src}">${imgRaw(name, alt, width, align)}</a>`;
 }
 
-// Every row's floated image(s) are followed by <br clear="all">, which
-// forces the next row to start below them with zero gap. No style or
-// table is used anywhere here: GitHub's sanitizer strips style="" outright,
-// and strips <table border=""> too while its own CSS adds a visible border
-// and cell padding to any <table>/<td> we emit — both ruled out by testing
-// against the live rendered page.
-function row(contentHtml) {
+// A lone floated full-width row: <br clear="all"> ends it with zero gap.
+function floatRow(contentHtml) {
   return `${contentHtml}<br clear="all">`;
 }
 
+// A row of plain (non-floated) inline images sharing the line: a plain
+// <br> moves to the next row (there's nothing floated here to clear).
+function plainRow(contentHtml) {
+  return `${contentHtml}<br>`;
+}
+
 async function writeReadme(config) {
-  const header = img('header', `${config.name} — ${config.role}, ${config.location}`, '100%');
-  const about = img('about', `${config.name} — recent activity`, '100%');
-  const stack = img('stack', `${config.name} — tech stack`, '100%');
+  const header = img('header', `${config.name} — ${config.role}, ${config.location}`, '100%', 'left');
+  const about = img('about', `${config.name} — recent activity`, '100%', 'left');
+  const stack = img('stack', `${config.name} — tech stack`, '100%', 'left');
   // Percentage, not a fixed pixel count: this scales with however wide the
-  // real container actually is (fixed px could never fill a wider one).
-  // 49%/24% rather than an even 50%/25%: a deliberate safety margin so a
-  // sub-pixel rounding difference can never push the floats' combined width
-  // just over 100% — which is what was silently wrapping them before.
-  const stats = img('stats', `${config.name} — GitHub stats`, '49%');
-  const languages = img('languages', `${config.name} — top languages`, '49%');
-  const streak = img('streak', `${config.name} — contribution streak`, '100%');
-  const projectsHeading = img('projects-heading', 'Projects', '100%');
+  // real container actually is. Exact halves/quarters, not a safety margin
+  // below them — these are plain (non-floated) inline images, so there's no
+  // all-or-nothing wrap failure from a sub-pixel rounding difference the way
+  // floats had; the images just sit flush against each other. align="top"
+  // closes the inline descender gap without touching horizontal pairing.
+  const stats = img('stats', `${config.name} — GitHub stats`, '50%', 'top');
+  const languages = img('languages', `${config.name} — top languages`, '50%', 'top');
+  const streak = img('streak', `${config.name} — contribution streak`, '100%', 'left');
+  const projectsHeading = img('projects-heading', 'Projects', '100%', 'left');
 
   const projectCards = config.projects.map((p, i) =>
-    `<a href="${p.repo}" target="_blank" rel="noopener noreferrer">${imgRaw(`project-${i}`, `${p.name} — ${p.description}`, '49%')}</a>`);
+    `<a href="${p.repo}" target="_blank" rel="noopener noreferrer">${imgRaw(`project-${i}`, `${p.name} — ${p.description}`, '50%', 'top')}</a>`);
 
   const linkCards = config.links.map((l, i) =>
-    `<a href="${l.url}" target="_blank" rel="noopener noreferrer">${imgRaw(`link-${i}`, l.label, '24%')}</a>`);
+    `<a href="${l.url}" target="_blank" rel="noopener noreferrer">${imgRaw(`link-${i}`, l.label, '25%', 'top')}</a>`);
 
-  const footer = img('footer', 'git push origin main', '100%');
+  const footer = img('footer', 'git push origin main', '100%', 'left');
 
   const projectRows = [];
   for (let i = 0; i < projectCards.length; i += 2) {
-    projectRows.push(row(projectCards.slice(i, i + 2).join('')));
+    projectRows.push(plainRow(projectCards.slice(i, i + 2).join('')));
   }
 
   const readme = [
-    row(header),
-    row(about),
-    row(stack),
-    row(stats + languages),
-    row(streak),
-    row(projectsHeading),
+    floatRow(header),
+    floatRow(about),
+    floatRow(stack),
+    plainRow(stats + languages),
+    floatRow(streak),
+    floatRow(projectsHeading),
     ...projectRows,
-    row(linkCards.join('')),
-    row(footer),
+    plainRow(linkCards.join('')),
+    floatRow(footer),
   ].join('') + '\n';
 
   await writeFile(path.join(ROOT, 'README.md'), readme, 'utf8');

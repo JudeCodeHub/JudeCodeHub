@@ -53,7 +53,7 @@
     {
       "name": "NexBuy",
       "repo": "https://github.com/JudeCodeHub/NEXBUY-ECOMMERCE-APP.git",
-      "description": "A multi-vendor e-commerce platform built with Next.js, Tailwind CSS and Prisma/Postgres.",
+      "description": "A full-stack multi-vendor marketplace — buyers shop across independent stores, sellers manage their own catalog and orders, and admins approve stores and oversee the platform, with COD/Stripe payments, email notifications and background jobs via Inngest.",
       "language": "TypeScript",
       "tags": ["Next.js", "Prisma", "E-commerce"]
     }
