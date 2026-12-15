@@ -1,154 +1,94 @@
-<h1 align="center">
-  Hey <img src="https://raw.githubusercontent.com/SP-XD/SP-XD/refs/heads/main/images/Developer.gif" height="30px" width="30px"> I'm Judechihan<br>
-  Software Engineer | DevOps Enthusiast
-</h1>
-
-📌 About Me
-
-- 👨‍💻 Software Engineer at X4 Digital Labs.<br>
-- 📚 WSO2 DevOps program alum — that's where the infrastructure obsession started.<br>
-- ⚡ I don't build demos. If it's in my repos, it deployed somewhere.<br>
-- 🔧 The app is never the point. The pipeline behind it is.<br>
-- ☁️ AWS · Kubernetes · Docker · Terraform · Jenkins · GitOps · Ansible
-
-<br>
-
-## 🧠 My Focus Areas
-
-- 🛠️ Fullstack Engineering : I build robust, scalable applications with clean, maintainable code.
-- ⚙️ DevOps : I automate infrastructure and streamline deployment pipelines to ship faster and more reliably.
-
-<br>
-
-## 📊 GitHub Stats
-<p align="center">
-  <img 
-    width="390"
-    src="https://www.githubstats.tech/api/card?username=JudeCodeHub&theme=matrix&size=small&show_name=1&show_grade=1&show_stars=1&show_commits=1&show_prs=1&show_issues=0&show_contributed=1&show_year=1&show_top_repo=0&show_profile=0&show_top_percent=0&contrib_stars=1"
-    alt="GitHub Stats"
-  />
-  <img 
-    width="390" 
-    src="https://streak-stats.demolab.com/?user=JudeCodeHub&theme=github_dark&hide_border=true&border_radius=10&background=0d1117&stroke=39d353&ring=58a6ff&fire=58a6ff&currStreakLabel=58a6ff" 
-    alt="GitHub Streak" 
-  />
-</p><br>
-
-
-
-## 🛠️ Languages & Tools
-
-<h3 align="left">OS & Version Control</h3>
-<div align="left">
-  <img src="https://skillicons.dev/icons?i=linux" height="34" alt="linux" />
-  <img width="10" />
-  <img src="https://skillicons.dev/icons?i=git" height="34" alt="git" />
-  <img width="10" />
-  <img src="https://skillicons.dev/icons?i=github" height="34" alt="github" />
-</div>
-
-<h3 align="left">Programming Languages</h3>
-<div align="left">
-  <img src="https://skillicons.dev/icons?i=java" height="34" alt="java" />
-  <img width="10" />
-  <img src="https://skillicons.dev/icons?i=js" height="34" alt="javascript" />
-  <img width="10" />
-  <img src="https://skillicons.dev/icons?i=ts" height="34" alt="typescript" />
-  <img width="10" />
-  <img src="https://skillicons.dev/icons?i=py" height="34" alt="python" />
-  <img width="10" />
-  <img src="https://skillicons.dev/icons?i=html" height="34" alt="html5" />
-  <img width="10" />
-  <img src="https://skillicons.dev/icons?i=css" height="34" alt="css" />
-</div>
-
-<h3 align="left">Frontend</h3>
-<div align="left">
-  <img src="https://skillicons.dev/icons?i=react" height="34" alt="react" />
-  <img width="10" />
-  <img src="https://skillicons.dev/icons?i=nextjs" height="34" alt="nextjs" />
-  <img width="10" />
-  <img src="https://skillicons.dev/icons?i=tailwind" height="34" alt="tailwindcss" />
-</div>
-
-<h3 align="left">Backend & Databases</h3>
-<div align="left">
-  <img src="https://skillicons.dev/icons?i=nodejs" height="34" alt="nodejs" />
-  <img width="10" />
-  <img src="https://skillicons.dev/icons?i=mongodb" height="34" alt="mongodb" />
-  <img width="10" />
-  <img src="https://skillicons.dev/icons?i=postgres" height="34" alt="postgresql" />
-  <img width="10" />
-  <img src="https://skillicons.dev/icons?i=firebase" height="34" alt="firebase" />
-  <img width="10" />
-  <img src="https://skillicons.dev/icons?i=supabase" height="34" alt="supabase" />
-  <img width="10" />
-  <img src="https://cdn.simpleicons.org/appwrite/F02E65" height="34" alt="appwrite" />
-</div>
-
-<h3 align="left">DevOps & Cloud</h3>
-<div align="left">
-  <img src="https://skillicons.dev/icons?i=docker" height="34" alt="docker" />
-  <img width="10" />
-  <img src="https://skillicons.dev/icons?i=kubernetes" height="34" alt="kubernetes" />
-  <img width="10" />
-  <img src="https://skillicons.dev/icons?i=aws" height="34" alt="aws" />
-  <img width="10" />
-  <img src="https://skillicons.dev/icons?i=jenkins" height="34" alt="jenkins" />
-  <img width="10" />
-  <img src="https://skillicons.dev/icons?i=ansible" height="34" alt="ansible" />
-  <img width="10" />
-  <img src="https://cdn.simpleicons.org/terraform/7B42BC" height="34" alt="terraform" />
-  <img width="10" />
-  <img src="https://cdn.simpleicons.org/argo/EF7B4D" height="34" alt="argocd" />
-  <img width="10" />
-  <img src="https://skillicons.dev/icons?i=prometheus" height="34" alt="prometheus" />
-  <img width="10" />
-  <img src="https://skillicons.dev/icons?i=grafana" height="34" alt="grafana" />
-</div>
-
-<h3 align="left">Design & Productivity</h3>
-<div align="left">
-  <img src="https://skillicons.dev/icons?i=figma" height="34" alt="figma" />
-  <img width="10" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/canva/canva-original.svg" height="34" alt="canva" />
-  <img width="10" />
-  <img src="https://skillicons.dev/icons?i=notion" height="34" alt="notion" />
-</div>
-
-<br>
-
-<h2 align="left">🔗 Connect with me....</h2>
-<div align="left">
-  <a href="https://www.facebook.com/profile.php?id=61563287920654" target="_blank">
-    <img src="https://img.shields.io/static/v1?message=Facebook&logo=facebook&label=&color=1877F2&logoColor=white&labelColor=&style=flat" height="30" alt="facebook logo"  />
-  </a>
-  <a href="mailto:judechihan727@gmail.com" target="_blank">
-    <img src="https://img.shields.io/static/v1?message=Gmail&logo=gmail&label=&color=D14836&logoColor=white&labelColor=&style=flat" height="30" alt="gmail logo"  />
-  </a>
-  <a href="https://www.instagram.com/judejochimson_judechihan" target="_blank">
-    <img src="https://img.shields.io/static/v1?message=Instagram&logo=instagram&label=&color=E4405F&logoColor=white&labelColor=&style=flat" height="30" alt="instagram logo"  />
-  </a>
-  <a href="https://www.linkedin.com/in/judechihan" target="_blank">
-    <img src="https://img.shields.io/static/v1?message=LinkedIn&logo=linkedin&label=&color=0077B5&logoColor=white&labelColor=&style=flat" height="30" alt="linkedin logo"  />
-  </a>
-  <a href="https://discord.gg/HTwUpwyrfG" target="_blank">
-    <img src="https://img.shields.io/static/v1?message=Discord&logo=discord&label=&color=7289DA&logoColor=white&labelColor=&style=flat" height="30" alt="discord logo"  />
-  </a>
-</div>
-
- <br>
-
-## 🐍 Contribution Snake
-
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/abozanona/abozanona/output/pacman-contribution-graph-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/abozanona/abozanona/output/pacman-contribution-graph.svg">
-  <img alt="pacman contribution graph" src="https://raw.githubusercontent.com/abozanona/abozanona/output/pacman-contribution-graph.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg">
+  <img src="profile/cards/header-light.svg" alt="Jude — Software Engineer, Mullaitivu, Sri Lanka" width="100%">
 </picture>
 
-<div align="center">
-  <img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" alt="Bottom Line" width="100%" />
-</div>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/about-light.svg">
+  <img src="profile/cards/about-light.svg" alt="Jude — recent activity" width="100%">
+</picture>
 
-<br>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/stack-light.svg">
+  <img src="profile/cards/stack-light.svg" alt="Jude — tech stack" width="100%">
+</picture>
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg">
+  <img src="profile/cards/stats-light.svg" alt="Jude — GitHub stats" width="49%">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg">
+  <img src="profile/cards/languages-light.svg" alt="Jude — top languages" width="49%">
+</picture>
+</p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg">
+  <img src="profile/cards/streak-light.svg" alt="Jude — contribution streak" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-heading-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/projects-heading-light.svg">
+  <img src="profile/cards/projects-heading-light.svg" alt="Projects" width="100%">
+</picture>
+
+<p align="center">
+<a href="https://github.com/KubeStock-DevOps-project" target="_blank" rel="noopener noreferrer"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-0-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-0-light.svg">
+  <img src="profile/cards/project-0-light.svg" alt="KubeStock — Production-grade, cloud-native inventory stock management system built with microservices architecture, IaC, GitOps-based continuous deployment, containerization, Kubernetes orchestration and zero-trust security across every layer." width="49%">
+</picture></a>
+<a href="https://github.com/JudeCodeHub/WRITEFLOW-DEVSECOPS.git" target="_blank" rel="noopener noreferrer"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg">
+  <img src="profile/cards/project-1-light.svg" alt="WriteFlow-DevSecOps — A full-stack blog platform with a 3-tier architecture — React frontend, Node.js backend, PostgreSQL database — fully equipped with modern DevSecOps practices including Docker, Kubernetes (EKS), Terraform and GitHub Actions CI/CD." width="49%">
+</picture></a>
+<a href="https://github.com/JudeCodeHub/ECOMMERCE-MICROSERVICES-AWS-EKS.git" target="_blank" rel="noopener noreferrer"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-2-light.svg">
+  <img src="profile/cards/project-2-light.svg" alt="E-Commerce Microservices on AWS EKS — End-to-end production-grade DevOps project demonstrating deployment, automation and management of an 11-tier microservices e-commerce application on Amazon EKS using Terraform (IaC), Docker, Amazon ECR and Jenkins CI/CD." width="49%">
+</picture></a>
+<a href="https://github.com/JudeCodeHub/NEXBUY-ECOMMERCE-APP.git" target="_blank" rel="noopener noreferrer"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-3-light.svg">
+  <img src="profile/cards/project-3-light.svg" alt="NexBuy — A multi-vendor e-commerce platform built with Next.js, Tailwind CSS and Prisma/Postgres." width="49%">
+</picture></a>
+</p>
+
+<p align="center">
+<a href="https://www.instagram.com/judejochimson_judechihan" target="_blank" rel="noopener noreferrer"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-0-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-0-light.svg">
+  <img src="profile/cards/link-0-light.svg" alt="Instagram" width="23%">
+</picture></a>
+<a href="https://github.com/JudeCodeHub" target="_blank" rel="noopener noreferrer"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-1-light.svg">
+  <img src="profile/cards/link-1-light.svg" alt="GitHub" width="23%">
+</picture></a>
+<a href="https://www.linkedin.com/in/judechihan" target="_blank" rel="noopener noreferrer"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-2-light.svg">
+  <img src="profile/cards/link-2-light.svg" alt="LinkedIn" width="23%">
+</picture></a>
+<a href="mailto:judechihan727@gmail.com" target="_blank" rel="noopener noreferrer"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-3-light.svg">
+  <img src="profile/cards/link-3-light.svg" alt="Email" width="23%">
+</picture></a>
+</p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/footer-light.svg">
+  <img src="profile/cards/footer-light.svg" alt="git push origin main" width="100%">
+</picture>

@@ -1,0 +1,83 @@
+{
+  "username": "JudeCodeHub",
+  "avatarFile": "avatar2.jpeg",
+  "name": "Jude",
+  "role": "Software Engineer",
+  "location": "Mullaitivu, Sri Lanka",
+  "about": [
+    {
+      "message": "building: SolarLanka — a solar energy portfolio web app for exploring solar products, estimating system requirements, comparing company quotations and tracking installation progress",
+      "date": "2026-12"
+    },
+    {
+      "message": "learning: DevOps, specifically Kubernetes",
+      "date": "2026-11"
+    },
+    {
+      "message": "shipped: Writeflow — a blog platform & DevSecOps showcase (React, Node.js, PostgreSQL) with Docker, Kubernetes (EKS), Terraform and GitHub Actions CI/CD",
+      "date": "2026-11"
+    },
+    {
+      "message": "started commit history",
+      "date": "2024-01"
+    }
+  ],
+  "stack": [
+    "java", "javascript", "typescript", "python",
+    "react", "nextdotjs",
+    "nodedotjs", "nestjs", "postgresql",
+    "docker", "kubernetes", "amazonaws", "terraform", "jenkins", "argo", "ansible"
+  ],
+  "projects": [
+    {
+      "name": "KubeStock",
+      "repo": "https://github.com/KubeStock-DevOps-project",
+      "description": "Production-grade, cloud-native inventory stock management system built with microservices architecture, IaC, GitOps-based continuous deployment, containerization, Kubernetes orchestration and zero-trust security across every layer.",
+      "language": "Go",
+      "tags": ["Kubernetes", "IaC", "GitOps"]
+    },
+    {
+      "name": "WriteFlow-DevSecOps",
+      "repo": "https://github.com/JudeCodeHub/WRITEFLOW-DEVSECOPS.git",
+      "description": "A full-stack blog platform with a 3-tier architecture — React frontend, Node.js backend, PostgreSQL database — fully equipped with modern DevSecOps practices including Docker, Kubernetes (EKS), Terraform and GitHub Actions CI/CD.",
+      "language": "JavaScript",
+      "tags": ["Docker", "Kubernetes", "Terraform"]
+    },
+    {
+      "name": "E-Commerce Microservices on AWS EKS",
+      "repo": "https://github.com/JudeCodeHub/ECOMMERCE-MICROSERVICES-AWS-EKS.git",
+      "description": "End-to-end production-grade DevOps project demonstrating deployment, automation and management of an 11-tier microservices e-commerce application on Amazon EKS using Terraform (IaC), Docker, Amazon ECR and Jenkins CI/CD.",
+      "language": "Terraform",
+      "tags": ["AWS EKS", "Jenkins", "Microservices"]
+    },
+    {
+      "name": "NexBuy",
+      "repo": "https://github.com/JudeCodeHub/NEXBUY-ECOMMERCE-APP.git",
+      "description": "A multi-vendor e-commerce platform built with Next.js, Tailwind CSS and Prisma/Postgres.",
+      "language": "TypeScript",
+      "tags": ["Next.js", "Prisma", "E-commerce"]
+    }
+  ],
+  "links": [
+    { "label": "Instagram", "icon": "instagram", "url": "https://www.instagram.com/judejochimson_judechihan" },
+    { "label": "GitHub", "icon": "github", "url": "https://github.com/JudeCodeHub" },
+    { "label": "LinkedIn", "icon": "linkedin", "url": "https://www.linkedin.com/in/judechihan" },
+    { "label": "Email", "icon": "gmail", "url": "mailto:judechihan727@gmail.com" }
+  ],
+  "colors": {
+    "light": {
+      "bg": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "textSecondary": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "bg": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "textSecondary": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  }
+}

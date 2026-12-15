@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="100" viewBox="0 0 290 100" role="img">
+<title>Email — Jude</title>
+<defs>
+<clipPath id="clip"><rect width="290" height="100" rx="18"/></clipPath>
+<style>
+@font-face{font-family:'JBM';src:url(data:font/woff2;base64,d09GMgABAAAAAAPIABAAAAAAB6AAAANvAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhwbHhxaBmA/U1RBVF4ATBEICoNMgwALFAABNgIkAyQEIAWEPgcgDAcbKAbILgrshmOHWwmjTFgJL2KFZtgL3ho8Tzr1/TvZtaUgOA0QFInWuKNT4BVoYgb931r7e2nTWVcxTGbN5sRbJPEoldQoFQLb/W448XHAASYcJtAFKvV/mX/hltIMVfX/3099175YX/zg/3ya4c4oU8tG0bTR2gY0g2iaVfKoBKNsZPU2rSSkLqOjQGSHNBEZXTsRBPADABQKQSM4cCIIYOLhIU2bj9dAYgDYABDApERjOuXx9o0OGugB6dp5ZMcEGwKGdjJ2Aq0ACUgBAwDXMk4UgqAxVE+ZhwOUT/UEaLN6S3+S0RBQ4IYUhQ/UegJwkGbU/Pv/KvRfyUlAlj64ASpN3QYSOBAEFwoIo4EUasYI4UAAow5SiECENBGcaAQlQQAIoAElhswDtRdQcqD0B+QwAArQzjaB0Q0qgIkLhaIZRKR+wERJsPfa2Q4aASI7sBEIgBuAEFAL8AJLgCgQBgAEZUOQQpr7xVlmYIaf5fDHj0RUWrd3Xbw3LKsmXjZ9Vz3mDZi65hrKFDOy+mr3mhsipu8i1ZcssbQp/srC/1hdtSXDqN5nWViO6Y3yXnnjL6qMrVSZ2rve9K3d9zG+/eI9YNXso3rv0NuraPOX0cmv23SGf3ePIY/jCf1w91NefLyisJG/8TPZfMrq4UNF69ujaHhft28n27y+qBW1/84tzM57Srf1O/POxtVdcB4tPOnNYu9w66ENkrrbN3Sm2R2a5ht5jqy8wibV1VnpealZJRXt6l9dViYd88Q+TVrVcmXyU49na34j2Texk6V2Z0diZ2tcJ9ClYQBOXIGtbxigG1DZ2t0XEUCVGStX1pwZEFj3G6n1S4A7l9eYhr998fOvStmqp34MOFEACPxBt+qpULdVgYCCbtWT5wYMNKR3YH2lJuAZAriZj4utOO2jaRRg4UMjhhvYy09GweMuKgI4j5q6FqBBjuHoIEZbwUmWJJGAHxEuw0PNGIgf5j8VhAl0hqkQzcABohDRHrBEPMHBEOugaQcRafYmMA0W0RmLd6RAdu6xdvZEmMauSJ4ihQrBZUc5u8lQU+porakUni9KD8xuwTaudjeG7YoUTE+Crg9gy/hyu452MAmLtrZr5OhAgO2ObBmenoONaFKUL98IIvVMjihRQ2CqWEClsXsDARpSzU4SCKk7xd5GYzY=) format('woff2');font-weight:400;font-style:normal}@font-face{font-family:'JBM-Bold';src:url(data:font/woff2;base64,d09GMgABAAAAAAPIABAAAAAAB3AAAANuAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhwbHhxaBmA/U1RBVEwATBEICoNIgn8LFAABNgIkAyQEIAWEJgcgDAcb/QXILgacMou+EjbmKEnZuhGfP40P50TOm4uH79d6O/d1f+qZADCpWAKHOpGpKEbJZFetUPTza+79O8TkNtR0ZhYqYiEuYSWYZm00eHg58/2Wmoo3fsYrVIHRMpDqDtFNFy/oTpzg4v2p2Rba/2X5hf2PUzWPEoJ8DHgwhrn4GtVlpbGmFajkpambWiro1oL1ClrBOnd3zpaQ1MpB7XCIJWmPCxEoA5IkZEKFSiFQaKmlmDg8uQgRcvgfQKAw0HjY5P3EjiIXQhxi4fwEoeB/EIpZsVNE40MEApEDqk+plISQydNS7Fwo6VSaAcxoy2M11MdYgEQNloa/N30CcNEQQfm/3ZD9E5UExIU/96TO2He0VSGEagkNJXSU9rPYcgRsO1D4KF5oKJcJKeoCBBJEZXoA0lKA9DdIyNBQJtBQbigK1ZJkEgoOQQLC8LNyzVMmCMuE+J94mEN9VOFg53mgKRouIlmocmJ+uVV0UadrTKmiljKoWnS8Q5Yv0dE++3WU92VG1Bc5i+8TFEUUPcwfl0/3CBWnHoD5EY1KWRG1UkmtU5/vAmryAw+ja6UKDHW1fNiJtHXTLlsU2cHLUcdLT7vDe4mWx9Gnh2BeV5+CdTxqys/43CGA32qJsjY5x1uheWpKO6vKFqa1EVOajR2GnL6s0OymDO9aGyGtahrf1GPAVfxcWDIJk/vrgZsk/8ZlKZjH2Ypes023r0iquuaR8872QWPDHE+N3i1llbUjXXPJT/2aFQ0dE33Hwr1sY3rjQMu95Xs5hvQmAteoYukcbEcKdo4vwzpDjkrV9WVlQ5gJUm+8fjkmkAaHTEDWaTvxnX8RePYX/Phewdzf+//ObJNW4J9+thiCjwukpRNuS5wACMdq0lJYT1hFq3gS2Z/UiO8CNU6LcEOY/rBMQskpuMhr8MCHUGjpBSXVHlBmsGOU62wtVWhuMl+po/aCoKwxVar2gOooK36julBgPhEBCqExchR8HDQrGDhY2OTGMcj1k6LgEJKZIiIkUmU8ET66ZQxSMhwiQoT+euuvn35Knwgsoa9O3QjT9eu4qNLw5zsHiIhpSK0kCP31rcG2Fg5gjPBgcC5pSHAx0LSN4yjIsYnshghdT34hcmIy7froYwsOOTYFqmobiAjU0Lg1FqNlMqzs/9Qj5N+J3D3kAgA=) format('woff2');font-weight:700;font-style:normal}
+svg{font-family:'JBM','JBM-Bold',monospace}
+text{dominant-baseline:middle}
+.bg{fill:#FBF3EC}
+.border{fill:none;stroke:#EAD3CC;stroke-width:2}
+.text{fill:#1E0B0C}
+.text-sec{fill:#7A5E5A}
+.bold{font-family:'JBM-Bold',monospace;font-weight:700}
+
+@keyframes linkPop{0%{opacity:0;transform:scale(.35)}10%{opacity:1;transform:scale(1)}76%{opacity:1;transform:scale(1)}90%{opacity:0;transform:scale(.35)}100%{opacity:0;transform:scale(.35)}}
+.pop{opacity:0;transform-box:fill-box;transform-origin:center;animation:linkPop 10s cubic-bezier(.2,.8,.3,1) infinite backwards}@media (prefers-reduced-motion:reduce){.pop{animation:none;opacity:1;transform:none}}
+
+</style>
+</defs>
+<g clip-path="url(#clip)">
+<rect class="bg" width="290" height="100"/>
+
+<g class="pop" style="animation-delay:0ms">
+  <g transform="translate(36,36)"><g transform="scale(1.167)"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" fill="#9A0B10"/></g></g>
+  <text x="84" y="50" font-size="16" class="text bold">Email</text>
+</g>
+</g>
+<rect class="border" x="1" y="1" width="288" height="98" rx="18"/>
+</svg>
