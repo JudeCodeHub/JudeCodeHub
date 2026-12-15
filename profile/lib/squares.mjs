@@ -10,7 +10,7 @@ export function round(n) {
 }
 
 // One shared keyframes definition used by every popping square/element in a card.
-export function popKeyframes({ name = 'popIn', buildEnd = 6, holdEnd = 72, clearEnd = 88 } = {}) {
+export function popKeyframes({ name = 'popIn', buildEnd = 3, holdEnd = 93, clearEnd = 97 } = {}) {
   return `@keyframes ${name}{0%{opacity:0;transform:scale(.35)}${buildEnd}%{opacity:1;transform:scale(1)}${holdEnd}%{opacity:1;transform:scale(1)}${clearEnd}%{opacity:0;transform:scale(.35)}100%{opacity:0;transform:scale(.35)}}`;
 }
 
@@ -21,9 +21,20 @@ export function popStyle({ cls = 'sq', duration = 12, keyframeName = 'popIn', ea
 }
 
 // Evenly-ish distributed delay for index i of n across a build window (ms), with slight jitter via hash.
-export function rippleDelay(i, n, windowMs = 2600, jitter = 0) {
+export function rippleDelay(i, n, windowMs = 900, jitter = 0) {
   const base = n <= 1 ? 0 : (i / (n - 1)) * windowMs;
   return base + jitter;
+}
+
+// A row of small ripple-animated squares ending at endX, used as a decorative
+// flourish next to a card's section heading (matches the Projects heading style).
+export function decoRow(theme, { endX, n = 24, y = 34, size = 12, pitch = 20, windowMs = 900 } = {}) {
+  let out = '';
+  for (let i = 0; i < n; i++) {
+    const delay = rippleDelay(i, n, windowMs);
+    out += sq(endX - (n - i) * pitch, y, size, theme.squares[i % theme.squares.length], { delay });
+  }
+  return out;
 }
 
 export function escapeXml(str) {

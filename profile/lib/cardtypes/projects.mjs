@@ -4,7 +4,7 @@ import { sq, round, rippleDelay, popKeyframes, popStyle } from '../squares.mjs';
 
 const FULL_W = 1280;
 const HALF_W = 630;
-const HEADING_H = 100;
+const HEADING_H = 76;
 const CARD_H = 260;
 
 function wrap(text, maxChars) {
@@ -23,17 +23,36 @@ function wrap(text, maxChars) {
   return lines;
 }
 
+// Monospace font => justify by padding extra spaces between words so every
+// line but the last reaches exactly maxChars characters wide.
+function justify(line, maxChars) {
+  const words = line.split(' ').filter(Boolean);
+  if (words.length <= 1) return line;
+  const letters = words.reduce((n, w) => n + w.length, 0);
+  const gaps = words.length - 1;
+  const totalSpaces = maxChars - letters;
+  if (totalSpaces <= gaps) return line;
+  const base = Math.floor(totalSpaces / gaps);
+  let extra = totalSpaces - base * gaps;
+  let out = words[0];
+  for (let i = 1; i < words.length; i++) {
+    const spaces = base + (i <= extra ? 1 : 0);
+    out += ' '.repeat(spaces) + words[i];
+  }
+  return out;
+}
+
 export async function renderProjectsHeading({ config, theme }) {
   const fontCSS = await embedFontFamily('PROJECTS');
   const n = 24;
   let deco = '';
   for (let i = 0; i < n; i++) {
-    const delay = rippleDelay(i, n, 2400);
+    const delay = rippleDelay(i, n, 900);
     deco += sq(FULL_W - 44 - (n - i) * 20, 34, 12, theme.squares[i % theme.squares.length], { delay });
   }
-  const body = `<text x="44" y="56" font-size="24" class="text bold">PROJECTS</text>${deco}`;
+  const body = `<text x="36" y="56" font-size="24" class="text bold">PROJECTS</text>${deco}`;
   const styleExtra = `
-${popKeyframes({ name: 'decoPop', buildEnd: 10, holdEnd: 70, clearEnd: 86 })}
+${popKeyframes({ name: 'decoPop', buildEnd: 3, holdEnd: 93, clearEnd: 97 })}
 ${popStyle({ cls: 'sq', duration: 10, keyframeName: 'decoPop' })}
 `;
   return buildCard({ width: FULL_W, height: HEADING_H, theme, fontCSS, styleExtra, body, title: `${config.name} — projects` });
@@ -52,7 +71,9 @@ export async function renderProjectCard({ config, theme, project }) {
 
   descLines.forEach((line, i) => {
     const delay = rippleDelay(i, descLines.length, 900) + 200;
-    body += `<text class="fade text-sec" style="animation-delay:${round(delay)}ms" x="${pad}" y="${80 + i * 22}" font-size="14">${escapeXml(line)}</text>`;
+    const isLast = i === descLines.length - 1;
+    const text = isLast ? line : justify(line, 62);
+    body += `<text class="fade text-sec" xml:space="preserve" style="animation-delay:${round(delay)}ms" x="${pad}" y="${80 + i * 22}" font-size="14">${escapeXml(text)}</text>`;
   });
 
   // language + tags all sit in one consistent row of pill badges
@@ -77,9 +98,9 @@ export async function renderProjectCard({ config, theme, project }) {
   });
 
   const styleExtra = `
-${popKeyframes({ name: 'projPop', buildEnd: 10, holdEnd: 76, clearEnd: 90 })}
+${popKeyframes({ name: 'projPop', buildEnd: 3, holdEnd: 93, clearEnd: 97 })}
 ${popStyle({ cls: 'pop', duration: 11, keyframeName: 'projPop' })}
-@keyframes projFade{0%{opacity:0}10%{opacity:1}76%{opacity:1}90%{opacity:0}100%{opacity:0}}
+@keyframes projFade{0%{opacity:0}3%{opacity:1}93%{opacity:1}97%{opacity:0}100%{opacity:0}}
 .fade{opacity:0;animation:projFade 11s cubic-bezier(.2,.8,.3,1) infinite backwards}
 @media (prefers-reduced-motion:reduce){.fade{animation:none;opacity:1}}
 `;

@@ -1,9 +1,9 @@
 import { buildCard, escapeXml, sampleBadge } from '../card.mjs';
 import { embedFontFamily } from '../font.mjs';
-import { round } from '../squares.mjs';
+import { round, decoRow, popKeyframes, popStyle } from '../squares.mjs';
 
 const WIDTH = 630;
-const HEIGHT = 340;
+const HEIGHT = 372;
 const BLOCK = 20;
 const GAP_Y = 4;
 const MAX_BLOCKS = 7;
@@ -20,11 +20,13 @@ export async function renderStats({ config, theme, data }) {
   const maxLog = Math.max(...metrics.map((m) => Math.log10(m.value + 1)), 0.0001);
   const towerW = 72;
   const gapX = (WIDTH - 2 * 44 - towerW * metrics.length) / (metrics.length - 1);
-  const baseY = HEIGHT - 56;
+  const baseY = HEIGHT - 112;
 
   const fontCSS = await embedFontFamily(metrics.map((m) => m.label + m.value).join('') + 'STATSSAMPLEDATA');
 
-  let body = `<text x="44" y="38" font-size="18" class="text bold">STATS</text>`;
+  let body = `<text x="44" y="42" font-size="24" class="text bold">STATS</text>`;
+  const decoEndX = WIDTH - 44 - (data.sample ? 118 + 16 : 0);
+  body += decoRow(theme, { endX: decoEndX, n: 14 });
   if (data.sample) body += sampleBadge(theme, WIDTH - 44 - 118, 18);
 
   let globalIdx = 0;
@@ -50,9 +52,11 @@ export async function renderStats({ config, theme, data }) {
   });
 
   const styleExtra = `
-@keyframes drop{0%{opacity:0;transform:translateY(-36px)}8%{opacity:1;transform:translateY(0)}76%{opacity:1;transform:translateY(0)}90%{opacity:0;transform:translateY(-36px)}100%{opacity:0;transform:translateY(-36px)}}
+@keyframes drop{0%{opacity:0;transform:translateY(-36px)}4%{opacity:1;transform:translateY(0)}93%{opacity:1;transform:translateY(0)}97%{opacity:0;transform:translateY(-36px)}100%{opacity:0;transform:translateY(-36px)}}
 .blk{opacity:0;transform-box:fill-box;transform-origin:center;animation:drop 12s cubic-bezier(.2,.8,.3,1) infinite backwards}
 @media (prefers-reduced-motion:reduce){.blk{animation:none;opacity:1;transform:none}}
+${popKeyframes({ name: 'decoPop', buildEnd: 3, holdEnd: 93, clearEnd: 97 })}
+${popStyle({ cls: 'sq', duration: 10, keyframeName: 'decoPop' })}
 `;
 
   return buildCard({
@@ -63,5 +67,6 @@ export async function renderStats({ config, theme, data }) {
     styleExtra,
     body,
     title: `${config.name} — stats`,
+    corners: {},
   });
 }

@@ -106,56 +106,49 @@ async function main() {
   console.log('Rendered all cards into profile/cards/ and wrote README.md.');
 }
 
-function picture(name, alt, widthPercent) {
-  return `<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/${name}-light.svg">
-  <img src="profile/cards/${name}-light.svg" alt="${alt}" width="${widthPercent}%">
-</picture>`;
+// Light-mode only: a plain <img>, no <picture>/<source> dark-mode switching.
+function img(name, alt, widthPercent) {
+  return `<img src="profile/cards/${name}-light.svg" alt="${alt}" width="${widthPercent}%">`;
+}
+
+// Every section is the same zero-margin wrapper (cards sit flush against
+// each other, no gap), and the whole body is one uninterrupted HTML block
+// (no blank lines) so GitHub never drops back into markdown parsing
+// mid-layout and leaves stray gaps/characters between rows.
+function row(contentHtml, marginBottom = 0) {
+  return `<div style="margin:0 0 ${marginBottom}px;padding:0;line-height:0">${contentHtml}</div>`;
 }
 
 async function writeReadme(config) {
-  const header = picture('header', `${config.name} — ${config.role}, ${config.location}`, 100);
-  const about = picture('about', `${config.name} — recent activity`, 100);
-  const stack = picture('stack', `${config.name} — tech stack`, 100);
-  const stats = picture('stats', `${config.name} — GitHub stats`, 49);
-  const languages = picture('languages', `${config.name} — top languages`, 49);
-  const streak = picture('streak', `${config.name} — contribution streak`, 100);
-  const projectsHeading = picture('projects-heading', 'Projects', 100);
+  const header = img('header', `${config.name} — ${config.role}, ${config.location}`, 100);
+  const about = img('about', `${config.name} — recent activity`, 100);
+  const stack = img('stack', `${config.name} — tech stack`, 100);
+  const stats = img('stats', `${config.name} — GitHub stats`, 50);
+  const languages = img('languages', `${config.name} — top languages`, 50);
+  const streak = img('streak', `${config.name} — contribution streak`, 100);
+  const projectsHeading = img('projects-heading', 'Projects', 100);
 
   const projectCards = config.projects.map((p, i) =>
-    `<a href="${p.repo}" target="_blank" rel="noopener noreferrer">${picture(`project-${i}`, `${p.name} — ${p.description}`, 49)}</a>`);
+    `<a href="${p.repo}" target="_blank" rel="noopener noreferrer">${img(`project-${i}`, `${p.name} — ${p.description}`, 50)}</a>`).join('');
 
   const linkCards = config.links.map((l, i) =>
-    `<a href="${l.url}" target="_blank" rel="noopener noreferrer">${picture(`link-${i}`, l.label, 23)}</a>`);
+    `<a href="${l.url}" target="_blank" rel="noopener noreferrer">${img(`link-${i}`, l.label, 25)}</a>`).join('');
 
-  const footer = picture('footer', 'git push origin main', 100);
+  const footer = img('footer', 'git push origin main', 100);
 
-  const readme = `${header}
-
-${about}
-
-${stack}
-
-<p align="center">
-${stats}
-${languages}
-</p>
-
-${streak}
-
-${projectsHeading}
-
-<p align="center">
-${projectCards.join('\n')}
-</p>
-
-<p align="center">
-${linkCards.join('\n')}
-</p>
-
-${footer}
-`;
+  // left-aligned, not centered: every row's leftover width (if any) trails on
+  // the right, so every row starts flush at the exact same left edge.
+  const readme = `<div align="left">` +
+    row(header) +
+    row(about) +
+    row(stack) +
+    row(stats + languages) +
+    row(streak) +
+    row(projectsHeading) +
+    row(projectCards) +
+    row(linkCards) +
+    row(footer) +
+    `</div>\n`;
 
   await writeFile(path.join(ROOT, 'README.md'), readme, 'utf8');
 }

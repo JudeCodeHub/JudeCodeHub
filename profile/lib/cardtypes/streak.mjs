@@ -1,6 +1,6 @@
 import { buildCard, escapeXml, sampleBadge } from '../card.mjs';
 import { embedFontFamily } from '../font.mjs';
-import { sq, round, rippleDelay, popKeyframes, popStyle } from '../squares.mjs';
+import { sq, round, rippleDelay, popKeyframes, popStyle, decoRow } from '../squares.mjs';
 
 const WIDTH = 1280;
 const HEIGHT = 400;
@@ -44,7 +44,9 @@ export async function renderStreak({ config, theme, data }) {
     String(data.streaks.longest.start) + String(data.streaks.longest.end),
   );
 
-  let body = `<text x="44" y="38" font-size="18" class="text bold">STREAK</text>`;
+  let body = `<text x="44" y="42" font-size="24" class="text bold">STREAK</text>`;
+  const decoEndX = WIDTH - 44 - (data.sample ? 118 + 16 : 0);
+  body += decoRow(theme, { endX: decoEndX, n: 24 });
   if (data.sample) body += sampleBadge(theme, WIDTH - 44 - 118, 18);
 
   let dayIndex = 0;
@@ -56,7 +58,7 @@ export async function renderStreak({ config, theme, data }) {
       const y = graphY + dow * (CELL + GAP);
       const level = levelFor(d.count, maxCount);
       const color = level === 0 ? theme.border : theme.squares[level - 1];
-      const delay = rippleDelay(dayIndex, totalDays, 4200);
+      const delay = rippleDelay(dayIndex, totalDays, 1500);
       body += sq(x, y, CELL, color, { delay, rx: 3 });
       dayIndex++;
     });
@@ -64,7 +66,7 @@ export async function renderStreak({ config, theme, data }) {
 
   // highlight the longest streak, one day at a time, on top of the base graph
   let hi = 0;
-  const longestDelayWindow = 3000;
+  const longestDelayWindow = 1000;
   weeks.forEach((week, wi) => {
     week.forEach((d, dow) => {
       if (!d || !longestSet.has(d.date)) return;
@@ -90,9 +92,9 @@ export async function renderStreak({ config, theme, data }) {
   });
 
   const styleExtra = `
-${popKeyframes({ name: 'calPop', buildEnd: 4, holdEnd: 78, clearEnd: 92 })}
+${popKeyframes({ name: 'calPop', buildEnd: 3, holdEnd: 93, clearEnd: 97 })}
 ${popStyle({ cls: 'sq', duration: 13, keyframeName: 'calPop' })}
-@keyframes hlPulse{0%{opacity:0}10%{opacity:1}76%{opacity:1}90%{opacity:0}100%{opacity:0}}
+@keyframes hlPulse{0%{opacity:0}3%{opacity:1}93%{opacity:1}97%{opacity:0}100%{opacity:0}}
 .hl{opacity:0;animation:hlPulse 13s ease-in-out infinite backwards}
 @media (prefers-reduced-motion:reduce){.hl{animation:none;opacity:1}}
 `;

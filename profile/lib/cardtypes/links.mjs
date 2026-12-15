@@ -19,7 +19,7 @@ export async function renderLinkCard({ config, theme, link }) {
 </g>`;
 
   const styleExtra = `
-${popKeyframes({ name: 'linkPop', buildEnd: 10, holdEnd: 76, clearEnd: 90 })}
+${popKeyframes({ name: 'linkPop', buildEnd: 3, holdEnd: 93, clearEnd: 97 })}
 ${popStyle({ cls: 'pop', duration: 10, keyframeName: 'linkPop' })}
 `;
 
@@ -31,7 +31,6 @@ ${popStyle({ cls: 'pop', duration: 10, keyframeName: 'linkPop' })}
     styleExtra,
     body,
     title: `${link.label} — ${config.name}`,
-    radius: 18,
   });
 }
 

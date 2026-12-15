@@ -16,7 +16,7 @@ export async function renderFooter({ config, theme }) {
 
   let bar = '';
   for (let i = 0; i < n; i++) {
-    const delay = rippleDelay(i, n, 2600);
+    const delay = rippleDelay(i, n, 900);
     bar += sq(barX + i * (cellW + 4), barY, cellW, theme.squares[2 + (i % 3 === 0 ? 1 : 0)], { delay, rx: 3 });
   }
 
@@ -32,9 +32,9 @@ ${bar}
 `;
 
   const styleExtra = `
-${popKeyframes({ name: 'barPop', buildEnd: 4, holdEnd: 80, clearEnd: 94 })}
+${popKeyframes({ name: 'barPop', buildEnd: 3, holdEnd: 93, clearEnd: 97 })}
 ${popStyle({ cls: 'sq', duration: 12, keyframeName: 'barPop' })}
-${popKeyframes({ name: 'donePop', buildEnd: 6, holdEnd: 90, clearEnd: 98 })}
+${popKeyframes({ name: 'donePop', buildEnd: 3, holdEnd: 94, clearEnd: 98 })}
 ${popStyle({ cls: 'pop', duration: 12, keyframeName: 'donePop' })}
 `;
 
@@ -46,6 +46,7 @@ ${popStyle({ cls: 'pop', duration: 12, keyframeName: 'donePop' })}
     styleExtra,
     body,
     title: `${config.name} — git push origin main`,
+    corners: { bl: true, br: true },
   });
 }
 

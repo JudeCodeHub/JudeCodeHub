@@ -69,9 +69,32 @@ ${rest.length ? section('Other', rest, bust) : ''}
 
 const MIME = { '.html': 'text/html', '.svg': 'image/svg+xml', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png' };
 
+async function readmePreviewHtml() {
+  const body = await readFile(path.join(ROOT, 'README.md'), 'utf8');
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<title>README.md preview (as GitHub would render it)</title>
+<style>
+  body{background:#ffffff;margin:0;padding:32px 16px;display:flex;justify-content:center}
+  .container{max-width:1012px;width:100%}
+</style>
+</head>
+<body><div class="container">${body}</div></body>
+</html>`;
+}
+
 async function serve(req, res) {
   let urlPath = decodeURIComponent(req.url.split('?')[0]);
   if (urlPath === '/') urlPath = '/profile/preview.html';
+  if (urlPath === '/readme') {
+    const html = await readmePreviewHtml();
+    res.writeHead(200, { 'Content-Type': 'text/html', 'Cache-Control': 'no-store' });
+    res.end(html);
+    return;
+  }
   const filePath = path.join(ROOT, urlPath);
   if (!filePath.startsWith(ROOT)) { res.writeHead(403); res.end('Forbidden'); return; }
   try {

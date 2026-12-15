@@ -1,6 +1,6 @@
 import { buildCard, escapeXml } from '../card.mjs';
 import { embedFontFamily } from '../font.mjs';
-import { round, rippleDelay } from '../squares.mjs';
+import { round, rippleDelay, decoRow, popKeyframes, popStyle } from '../squares.mjs';
 import { getIcon, iconMarkup } from '../icons.mjs';
 
 const WIDTH = 1280;
@@ -13,19 +13,20 @@ export async function renderStack({ config, theme }) {
   const rows = Math.ceil(items.length / PER_ROW);
   const tileW = (WIDTH - PAD * 2 - GAP * (PER_ROW - 1)) / PER_ROW;
   const tileH = 112;
-  const height = PAD * 2 + rows * tileH + (rows - 1) * GAP + 14;
+  const height = PAD * 2 + rows * tileH + (rows - 1) * GAP + 34;
 
   const allText = items.map((i) => i.title).join('') + 'STACK';
   const fontCSS = await embedFontFamily(allText);
 
-  let body = `<text x="${PAD}" y="30" font-size="18" class="text bold">STACK</text>`;
-  const windowMs = 2600;
+  let body = `<text x="${PAD}" y="34" font-size="24" class="text bold">STACK</text>`;
+  body += decoRow(theme, { endX: WIDTH - 44 });
+  const windowMs = 900;
 
   items.forEach((item, i) => {
     const col = i % PER_ROW;
     const row = Math.floor(i / PER_ROW);
     const x = PAD + col * (tileW + GAP);
-    const y = PAD + 24 + row * (tileH + GAP);
+    const y = PAD + 44 + row * (tileH + GAP);
     const delay = rippleDelay(i, items.length, windowMs);
     const cx = x + tileW / 2;
     const cy = y + tileH / 2;
@@ -38,9 +39,11 @@ export async function renderStack({ config, theme }) {
   });
 
   const styleExtra = `
-@keyframes flipIn{0%{opacity:0;transform:scaleX(0)}10%{opacity:1;transform:scaleX(1)}74%{opacity:1;transform:scaleX(1)}88%{opacity:0;transform:scaleX(0)}100%{opacity:0;transform:scaleX(0)}}
+@keyframes flipIn{0%{opacity:0;transform:scaleX(0)}4%{opacity:1;transform:scaleX(1)}93%{opacity:1;transform:scaleX(1)}97%{opacity:0;transform:scaleX(0)}100%{opacity:0;transform:scaleX(0)}}
 .tile{opacity:0;animation:flipIn 12s cubic-bezier(.2,.8,.3,1) infinite backwards}
 @media (prefers-reduced-motion:reduce){.tile{animation:none;opacity:1}}
+${popKeyframes({ name: 'decoPop', buildEnd: 3, holdEnd: 93, clearEnd: 97 })}
+${popStyle({ cls: 'sq', duration: 10, keyframeName: 'decoPop' })}
 `;
 
   return buildCard({
@@ -51,5 +54,6 @@ export async function renderStack({ config, theme }) {
     styleExtra,
     body,
     title: `${config.name} — stack`,
+    corners: {},
   });
 }

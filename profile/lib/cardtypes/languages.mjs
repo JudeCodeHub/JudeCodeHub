@@ -1,9 +1,9 @@
 import { buildCard, escapeXml, sampleBadge } from '../card.mjs';
 import { embedFontFamily } from '../font.mjs';
-import { sq, round, rippleDelay, popKeyframes, popStyle } from '../squares.mjs';
+import { sq, round, rippleDelay, popKeyframes, popStyle, decoRow } from '../squares.mjs';
 
 const WIDTH = 630;
-const HEIGHT = 340;
+const HEIGHT = 372;
 const GRID = 10;
 const CELL = 22;
 const GAP = 3;
@@ -28,12 +28,14 @@ export async function renderLanguages({ config, theme, data }) {
   const counts = allocateSquares(languages);
 
   const gridX = 44;
-  const gridY = 60;
+  const gridY = 92;
   const fontCSS = await embedFontFamily(
     'LANGUAGESSAMPLEDATA' + languages.map((l) => l.name + Math.round(l.percent) + '%').join(''),
   );
 
-  let body = `<text x="44" y="38" font-size="18" class="text bold">LANGUAGES</text>`;
+  let body = `<text x="44" y="42" font-size="24" class="text bold">LANGUAGES</text>`;
+  const decoEndX = WIDTH - 44 - (data.sample ? 118 + 16 : 0);
+  body += decoRow(theme, { endX: decoEndX, n: 10 });
   if (data.sample) body += sampleBadge(theme, WIDTH - 44 - 118, 18);
 
   // build a flat sequence of which language owns each of the 100 cells
@@ -46,7 +48,7 @@ export async function renderLanguages({ config, theme, data }) {
     for (let c = 0; c < GRID; c++) {
       const langIdx = owner[idx];
       const lang = languages[langIdx];
-      const delay = rippleDelay(idx, 100, 3000);
+      const delay = rippleDelay(idx, 100, 1000);
       body += sq(gridX + c * (CELL + GAP), gridY + r * (CELL + GAP), CELL, lang.color, { delay });
       idx++;
     }
@@ -55,7 +57,7 @@ export async function renderLanguages({ config, theme, data }) {
   const legendX = gridX + GRID * (CELL + GAP) + 34;
   let legendY = gridY + 6;
   languages.forEach((l, i) => {
-    const delay = rippleDelay(i, languages.length, 2600);
+    const delay = rippleDelay(i, languages.length, 900);
     body += `<g class="sq" style="animation-delay:${round(delay)}ms">` +
       `<rect x="${legendX}" y="${legendY - 10}" width="14" height="14" rx="4" fill="${l.color}"/>` +
       `<text x="${legendX + 22}" y="${legendY - 2}" font-size="13" class="text">${escapeXml(l.name)}</text>` +
@@ -65,7 +67,7 @@ export async function renderLanguages({ config, theme, data }) {
   });
 
   const styleExtra = `
-${popKeyframes({ name: 'langPop', buildEnd: 6, holdEnd: 74, clearEnd: 90 })}
+${popKeyframes({ name: 'langPop', buildEnd: 3, holdEnd: 93, clearEnd: 97 })}
 ${popStyle({ cls: 'sq', duration: 11, keyframeName: 'langPop' })}
 `;
 
@@ -77,5 +79,6 @@ ${popStyle({ cls: 'sq', duration: 11, keyframeName: 'langPop' })}
     styleExtra,
     body,
     title: `${config.name} — languages`,
+    corners: {},
   });
 }

@@ -50,7 +50,7 @@ export async function renderHeader({ config, theme, avatarDataUri, variant }) {
   const litSet = new Set(cells.map((p) => `${p.col},${p.row}`));
   let nameBody = '';
   cells.forEach((p, i) => {
-    const delay = rippleDelay(p.col, cols, 3400) + rippleDelay(p.row, rows, 300, 0);
+    const delay = rippleDelay(p.col, cols, 1200) + rippleDelay(p.row, rows, 300, 0);
     nameBody += sq(gridX + p.col * cell, gridY + p.row * cell, cell - 2, theme.squares[4], {
       cls: 'nm', delay,
     });
@@ -68,7 +68,7 @@ ${nameBody}
 `;
 
   const styleExtra = `
-${popKeyframes({ name: 'nmPop', buildEnd: 8, holdEnd: 72, clearEnd: 88 })}
+${popKeyframes({ name: 'nmPop', buildEnd: 3, holdEnd: 93, clearEnd: 97 })}
 ${popStyle({ cls: 'nm', duration: 11, keyframeName: 'nmPop' })}
 `;
 
@@ -80,6 +80,7 @@ ${popStyle({ cls: 'nm', duration: 11, keyframeName: 'nmPop' })}
     styleExtra,
     body,
     title: `${config.name} — ${config.role}, ${config.location}`,
+    corners: { tl: true, tr: true },
   });
 }
 
