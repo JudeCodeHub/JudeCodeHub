@@ -23,6 +23,7 @@ const query = `
 query($login: String!) {
   user(login: $login) {
     name
+    createdAt
     followers { totalCount }
     contributionsCollection {
       totalCommitContributions
@@ -70,6 +71,43 @@ if (json.errors) {
 }
 
 const user = json.data.user;
+
+// contributionsCollection only ever covers one year at a time (defaulting to
+// the trailing 12 months), so the calendar's totalContributions is NOT an
+// all-time count. To get the real all-time total, ask once per account-year
+// (createdAt's year through this year) and sum them, aliasing each year's
+// range into one GraphQL request.
+const createdYear = new Date(user.createdAt).getUTCFullYear();
+const thisYear = new Date().getUTCFullYear();
+let allTimeContributions = user.contributionsCollection.contributionCalendar.totalContributions;
+if (createdYear < thisYear) {
+  const now = new Date();
+  const yearFields = [];
+  for (let y = createdYear; y <= thisYear; y++) {
+    const from = new Date(Date.UTC(y, 0, 1)).toISOString();
+    const to = (y === thisYear ? now : new Date(Date.UTC(y + 1, 0, 1))).toISOString();
+    yearFields.push(`y${y}: contributionsCollection(from: "${from}", to: "${to}") { contributionCalendar { totalContributions } }`);
+  }
+  const yearsQuery = `query($login: String!) { user(login: $login) { ${yearFields.join(' ')} } }`;
+  const yearsRes = await fetch('https://api.github.com/graphql', {
+    method: 'POST',
+    headers: {
+      Authorization: `bearer ${token}`,
+      'Content-Type': 'application/json',
+      'User-Agent': 'profile-card-generator',
+    },
+    body: JSON.stringify({ query: yearsQuery, variables: { login } }),
+  });
+  if (yearsRes.ok) {
+    const yearsJson = await yearsRes.json();
+    if (!yearsJson.errors) {
+      const yearsUser = yearsJson.data.user;
+      allTimeContributions = Object.values(yearsUser)
+        .reduce((sum, yc) => sum + yc.contributionCalendar.totalContributions, 0);
+    }
+  }
+}
+
 const repos = user.repositories.nodes;
 const stars = repos.reduce((sum, r) => sum + r.stargazerCount, 0);
 
@@ -97,7 +135,7 @@ const days = user.contributionsCollection.contributionCalendar.weeks
 const data = {
   fetchedAt: new Date().toISOString(),
   followers: user.followers.totalCount,
-  totalContributions: user.contributionsCollection.contributionCalendar.totalContributions,
+  totalContributions: allTimeContributions,
   commits: user.contributionsCollection.totalCommitContributions,
   pullRequests: user.contributionsCollection.totalPullRequestContributions,
   issues: user.contributionsCollection.totalIssueContributions,
